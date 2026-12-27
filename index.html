@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>Love Heart ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+:root{color-scheme:dark;--pink:#ff4d8d;--violet:#a66bff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;font-family:Manrope,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 42%,#32102d 0%,#160d24 42%,#080711 100%);display:grid;place-items:center}
+.glow{position:fixed;width:70vmin;height:70vmin;border-radius:50%;background:#ff2877;filter:blur(100px);opacity:.13;pointer-events:none}
+main{position:relative;z-index:1;width:min(92vw,620px);text-align:center;padding:32px 20px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#eab6d0;opacity:.85}
+h1{font-size:clamp(34px,8vw,62px);line-height:1.05;margin:12px 0 8px;font-weight:800;letter-spacing:-.05em}
+.subtitle{color:#d8c6dc;font-size:15px;margin:0 auto 34px;max-width:380px}
+.heart-wrap{height:245px;display:grid;place-items:center;position:relative}
+.heart{font-size:clamp(130px,32vw,190px);line-height:1;filter:drop-shadow(0 0 18px #ff3e87) drop-shadow(0 0 48px #ff2d79);animation:pulse 1.35s ease-in-out infinite;user-select:none}
+.ring{position:absolute;width:205px;height:205px;border:1px solid #ff7eae55;border-radius:50%;animation:ring 3s ease-out infinite}
+.ring:nth-child(2){animation-delay:1.5s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes ring{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+.message{min-height:58px;margin:18px auto 22px;font-size:clamp(18px,4vw,24px);font-weight:700;color:#ffe0ec;text-shadow:0 0 20px #ff5c9b66}
+button{border:0;border-radius:999px;padding:15px 28px;background:linear-gradient(100deg,#ff4b8c,#a75cff);color:white;font:700 15px Manrope,system-ui;box-shadow:0 8px 30px #ff398b55;cursor:pointer;transition:transform .2s,filter .2s}
+button:active{transform:scale(.96)}
+button:hover{filter:brightness(1.12)}
+.hint{font-size:12px;color:#bba9c5;margin-top:18px}
+.particle{position:fixed;bottom:-24px;color:#ff8db8;pointer-events:none;animation:rise linear forwards;text-shadow:0 0 12px #ff4d8d}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--drift));opacity:0}}
+footer{margin-top:30px;font-size:11px;color:#8e7c99;letter-spacing:.08em}
+@media(max-height:650px){main{padding:10px}.heart-wrap{height:185px}.heart{font-size:135px}.subtitle{margin-bottom:12px}.message{margin:8px auto}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main>
+  <div class="kicker">a little universe of love</div>
+  <h1>Love Heart</h1>
+  <p class="subtitle">Одно сердце — тысячи способов сказать самое важное.</p>
+  <div class="heart-wrap" aria-label="Пульсирующее сердце">
+    <div class="ring"></div><div class="ring"></div>
+    <div class="heart">❤️</div>
+  </div>
+  <div class="message" id="message">Я люблю тебя</div>
+  <button id="next" type="button">Показать признание ✨</button>
+  <div class="hint">Нажми на кнопку и открой новое признание</div>
+  <footer>MADE WITH LOVE · LOVE HEART</footer>
+</main>
+<script>
+const phrases = [
+"Я люблю тебя","I love you","Je t’aime","Te amo","Ich liebe dich",
+"Ti amo","愛してる","사랑해","Я тебя кохаю","Eu te amo",
+"我爱你","أحبك","Seni seviyorum","Ik hou van jou","Jag älskar dig",
+"Jeg elsker deg","Kocham cię","愛してるよ","Σε αγαπώ","אני אוהב אותך",
+"Я люблю тебя всем сердцем","Ты делаешь мир светлее","You make life beautiful",
+"Mon cœur est à toi","Eres mi alegría","Du bist mein Glück",
+"Sei speciale per me","あなたは特別です","Ты — моё счастье","Forever in my heart"
+];
+let index=0;
+const message=document.getElementById('message');
+document.getElementById('next').addEventListener('click',()=>{
+  index=(index+1)%phrases.length;
+  message.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:380});
+  message.textContent=phrases[index];
+  burst();
+});
+function particle(){
+  const p=document.createElement('span');p.className='particle';
+  p.textContent=['♥','✦','♡','❤'][Math.floor(Math.random()*4)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(10+Math.random()*18)+'px';
+  p.style.setProperty('--drift',(Math.random()*120-60)+'px');
+  p.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(p);setTimeout(()=>p.remove(),10500);
+}
+function burst(){for(let i=0;i<14;i++)setTimeout(particle,i*45)}
+setInterval(()=>{if(Math.random()>.35)particle()},850);
+</script>
+</body>
+</html>
